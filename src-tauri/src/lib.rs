@@ -131,16 +131,53 @@ pub fn import_folder(
 	Ok(())
 }
 
-#[tauri::command]
-fn greet(name: &str) -> String {
+#[tauri::command] fn greet(name: &str) -> String { // EXAMPLE !
     format!("Hello, {}! You've been greeted from Rust!", name)
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
+#[tauri::command] fn modinate(args: serde_json::Value) -> serde_json::Value {
+	let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+		
+		std::env::set_current_dir(args["project_path"].as_str().unwrap())?;
+		
+		let mut mod_info = if args["legacy_parser"].as_bool().unwrap() {plegacy::get()} else {platest::get()}?;
+
+		if !mod_info.icon.is_file() && mod_info.icon != PathBuf::new() {
+			return Err(Box::new(io::Error::new(
+				io::ErrorKind::InvalidInput,
+				if mod_info.icon.exists() {
+					format!("\"{}\" is not a file.", mod_info.icon.display())
+				} else {
+					format!("\"{}\" does not exist.", mod_info.icon.display())
+				},
+			)));
+		}
+
+		if !matches!(args["mod_build"].as_str().unwrap().to_lowercase().as_str(), "false" | "f" | "no" | "n" | "none") {bmod::build(&mut mod_info, args["mod_build"].as_str().unwrap().to_lowercase().as_str(), &args["output_path"].as_str().unwrap().to_string())?}
+		if !matches!(args["cpack_build"].as_str().unwrap().to_lowercase().as_str(), "false" | "f" | "no" | "n" | "none") {bcpack::build(&mut mod_info, args["cpack_build"].as_str().unwrap().to_lowercase().as_str(), &args["output_path"].as_str().unwrap().to_string())?}
+
+		Ok(())
+	})();
+
+	match result {
+		Ok(_) => json!({
+			"status": "done"
+		}),
+		Err(error) => json!({
+			"status": "error",
+			"details": {
+				"text": format!("{error}")
+			}
+		})
+	}
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)] // See for more informations: https://tauri.app/develop/calling-rust/
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet])
+        .invoke_handler(tauri::generate_handler![greet]) // EXAMPLE !
+		.invoke_handler(tauri::generate_handler![modinate])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
