@@ -9,20 +9,26 @@
 		<nav class="navbar">
 			<div class="navbar-brand"><img src="/assets/logo.png" style="height: 20px;"> McMODINATOR GUI</div>
 			<ul class="navbar-nav">
-				<li><a onclick="">Home</a></li>
-				<li><a onclick="document.getElementById('main').style.display = 'None' // Not working. ">Info</a></li> 
+				<li><a onclick="
+					document.getElementById('info').style.display = 'none';
+					document.getElementById('main').style.display = 'unset';
+				">Home</a></li>
+				<li><a onclick="
+					document.getElementById('info').style.display = 'unset';
+					document.getElementById('main').style.display = 'none';
+				">Info</a></li> 
 			</ul>
 		</nav>
-		<div class="main">
-			<div class="home">
+		<div id="main">
+			<div id="home">
 				test
 			</div>
-			<div class="modinate">
+			<div id="modinate">
 
 			</div>
 		</div>
-		<div class="info">
-
+		<div id="info" style="display: none;">
+			INFO
 		</div>
 	</body>
 </html>
