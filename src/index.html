@@ -1,40 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tauri App</title>
-    <script type="module" src="/main.js" defer></script>
-  </head>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="/styles/mccssf.css" />
+	</head>
+	<body class="bg-primary text-secondary">
+		<nav class="navbar">
+			<div class="navbar-brand"><img src="/assets/logo.png" style="height: 20px;"> McMODINATOR GUI</div>
+			<ul class="navbar-nav">
+				<li><a onclick="">Home</a></li>
+				<li><a onclick="document.getElementById('main').style.display = 'None' // Not working. ">Info</a></li> 
+			</ul>
+		</nav>
+		<div class="main">
+			<div class="home">
+				test
+			</div>
+			<div class="modinate">
 
-  <body>
-    <main class="container">
-      <h1>Welcome to Tauri</h1>
+			</div>
+		</div>
+		<div class="info">
 
-      <div class="row">
-        <a href="https://tauri.app" target="_blank">
-          <img src="/assets/tauri.svg" class="logo tauri" alt="Tauri logo" />
-        </a>
-        <a
-          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
-          target="_blank"
-        >
-          <img
-            src="/assets/javascript.svg"
-            class="logo vanilla"
-            alt="JavaScript logo"
-          />
-        </a>
-      </div>
-      <p>Click on the Tauri logo to learn more about the framework</p>
-
-      <form class="row" id="greet-form">
-        <input id="greet-input" placeholder="Enter a name..." />
-        <button type="submit">Greet</button>
-      </form>
-      <p id="greet-msg"></p>
-      <button onclick="invoke('my_custom_command', { args: {} });">TestBuild</button>
-    </main>
-  </body>
+		</div>
+	</body>
 </html>

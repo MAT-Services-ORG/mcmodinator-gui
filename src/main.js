@@ -1,5 +1,6 @@
 const { invoke } = window.__TAURI__.core;
 
+// /* TODO: Remove example.
 let greetInputEl;
 let greetMsgEl;
 
@@ -16,3 +17,5 @@ window.addEventListener("DOMContentLoaded", () => {
     greet();
   });
 });
+
+// */

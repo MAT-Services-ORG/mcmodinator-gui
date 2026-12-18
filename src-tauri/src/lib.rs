@@ -131,7 +131,7 @@ pub fn import_folder(
 	Ok(())
 }
 
-#[tauri::command] fn greet(name: &str) -> String { // EXAMPLE !
+#[tauri::command] fn greet(name: &str) -> String { // TODO: REMOVE EXAMPLE WHEN NO LONGER NEEDED !
     format!("Hello, {}! You've been greeted from Rust!", name)
 }
 
@@ -176,7 +176,7 @@ pub fn import_folder(
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet]) // EXAMPLE !
+        .invoke_handler(tauri::generate_handler![greet]) // TODO: REMOVE EXAMPLE WHEN NO LONGER NEEDED !
 		.invoke_handler(tauri::generate_handler![modinate])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
