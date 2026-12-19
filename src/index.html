@@ -4,13 +4,21 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="stylesheet" href="/styles/mccssf.css" />
+		<style>
+			html {
+				color: white;
+				image-rendering: pixelated;
+			}
+		</style>
 	</head>
 	<body class="bg-primary text-secondary">
-		<nav class="navbar">
-			<div class="navbar-brand"><img src="/assets/logo.png" style="height: 20px;"> McMODINATOR GUI</div>
+
+		<nav class="navbar" style="color:black">
+			<div class="navbar-brand"><img src="assets/arrow_dark.png" style="width: 18px;"></div>
+			<div><img src="/assets/logo.png" style="height: 20px;"> McMODINATOR GUI</div>
 			<ul class="navbar-nav">
 				<li><a onclick="
-					document.getElementById('info').style.display = 'none';
+					document.getElementById('info').style.display = 'none'; // https://minecraft.wiki/images/Bedrock_1.18.20.21_PatchNotes.png?6d0f5
 					document.getElementById('main').style.display = 'unset';
 				">Home</a></li>
 				<li><a onclick="
@@ -19,16 +27,22 @@
 				">Info</a></li> 
 			</ul>
 		</nav>
-		<div id="main">
-			<div id="home">
-				test
-			</div>
-			<div id="modinate">
 
+		<div class="container">
+			<div id="main" class="row">
+				<div id="home" class="card">
+					<h2>Welcome into MAT Modinator !</h2>
+					<button class="button button-primary"></button>
+				</div>
+				<div id="modinate" class="card" style="display: none;">
+
+				</div>
 			</div>
-		</div>
-		<div id="info" style="display: none;">
-			INFO
+			<div id="info" style="display: none;" class="row">
+				<div class="card">
+					INFO
+				</div>
+			</div>
 		</div>
 	</body>
 </html>
