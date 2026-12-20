@@ -5,17 +5,43 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="stylesheet" href="/styles/mccssf.css" />
 		<style>
-			html {
-				color: white;
+			body, .text-secondary {
+				color: #fff;
 				image-rendering: pixelated;
 			}
+			.button {
+				margin: 0 0 !important;
+			}
+			.button-secondary, .button-tertiary {
+				display: unset;
+			}
+			#home.card {
+				padding-top: 8px;
+			}
 		</style>
+		<script>
+			async function selectFolder() { // AWAIT for getting result.
+				const selected = await window.__TAURI__.dialog.open({
+					directory: true,
+					multiple: false,
+					title: "Select a folder"
+				});
+
+				if (selected === null) {
+					return null; // User cancelled
+				}
+
+				console.log("Selected folder:", selected);
+
+				return selected;
+			}
+		</script>
 	</head>
 	<body class="bg-primary text-secondary">
 
 		<nav class="navbar" style="color:black">
-			<div class="navbar-brand"><img src="assets/arrow_dark.png" style="width: 18px;"></div>
-			<div><img src="/assets/logo.png" style="height: 20px;"> McMODINATOR GUI</div>
+			<div class="navbar-brand"><img src="assets/arrow_dark.png" style="width: 18px;display: none;"></div>
+			<div><img src="/assets/logo.png" style="height: 20px"> McMODINATOR GUI</div>
 			<ul class="navbar-nav">
 				<li><a onclick="
 					document.getElementById('info').style.display = 'none'; // https://minecraft.wiki/images/Bedrock_1.18.20.21_PatchNotes.png?6d0f5
@@ -29,16 +55,20 @@
 		</nav>
 
 		<div class="container">
-			<div id="main" class="row">
-				<div id="home" class="card">
-					<h2>Welcome into MAT Modinator !</h2>
-					<button class="button button-primary"></button>
+			<div id="main">
+				<div class="row">
+					<div id="home" class="card">
+						<div style="margin-left: -8px;"><button class="button button-secondary">NEW</button> <button class="button button-tertiary">UPLOAD</button></div>
+						<hr class="no-padding" />
+						<h2>Welcome into MAT Modinator !</h2>test
+						
+					</div>
 				</div>
 				<div id="modinate" class="card" style="display: none;">
-
+					MOD
 				</div>
 			</div>
-			<div id="info" style="display: none;" class="row">
+			<div id="info" class="row" style="display: none;">
 				<div class="card">
 					INFO
 				</div>
