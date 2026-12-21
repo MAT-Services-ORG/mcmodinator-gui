@@ -1,0 +1,65 @@
+/*
+    Code took from https://github.com/LeGend077/minecraft-css-framework
+    No license found for this project.
+    This project is unmaintened.
+*/
+
+input.new[type=checkbox] {
+    -webkit-appearance: none;
+    color: transparent;
+    display: inline-block;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_off_new.png);
+    background-size: cover;
+}
+input.new[type=checkbox]:checked {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_on_new.png);
+}
+input.new[type=checkbox]:hover {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_off_new.png);
+}
+input.new[type=checkbox]:checked:hover {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_on_new.png);
+}
+input[type=checkbox] {
+    -webkit-appearance: none;
+    color: transparent;
+    display: inline-block;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_off.png);
+}
+input[type=checkbox]:checked {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_on.png);
+}
+input[type=checkbox]:hover {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_off_hover.png);
+}
+input[type=checkbox]:checked:hover {
+    -webkit-appearance: none;
+    color: transparent;
+    width: 60px;
+    height: 32px;
+    background-image: url(/assets/toggle_on_hover.png);
+}

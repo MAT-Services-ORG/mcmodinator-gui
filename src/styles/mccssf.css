@@ -64,6 +64,7 @@
   font-weight:400;
   src:url('https://cdn.jsdelivr.net/gh/Jiyath5516F/Minecraft-CSS@main/src/fonts/Minecraft-Ten.ttf') format("truetype");
 }
+/* TODO: Add local paths. */
 
 *{
     box-sizing:border-box;

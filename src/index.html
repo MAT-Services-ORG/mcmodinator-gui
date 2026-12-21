@@ -1,9 +1,14 @@
+<!--
+	https://minecraft.wiki/w/File:Ore_UI_Design_System.png
+	https://minecraft.wiki/w/File:Ore_UI_Design_System_Updated.png
+-->
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="stylesheet" href="/styles/mccssf.css" />
+		<link rel="stylesheet" href="/styles/mccb.css" />
 		<style>
 			body, .text-secondary {
 				color: #fff;
@@ -12,14 +17,64 @@
 			.button {
 				margin: 0 0 !important;
 			}
-			.button-secondary, .button-tertiary {
-				display: unset;
+			.button {
+				display: unset; 
 			}
-			#home.card {
+			.card {
 				padding-top: 8px;
+			}
+			.menu-button {
+				margin-left: -8px;
+			}
+			summary h1, summary h2, summary h3, summary h4 {
+				display: inline-block;
+				margin-bottom: 0;
+				margin-top: 5px;
+			}
+			summary {
+				list-style: none;
+				padding: 0 0 0 40px;
+				background: url(assets/arrow.png) no-repeat 14px 50%;
+				background-size: 18px;
+				transform: translateX(-10px);
+			}
+			summary::-webkit-details-marker {
+				display: none;
+			}
+			input {
+				display: inline;
+			}
+			.button-form {
+				border-width: 1px !important;
+				padding: 10px 10px 10px 10px !important;
+				width: 40px !important;
+				height: 40px !important;
+				transform: translateY(-1px);
+			}
+			.navbar-nav {
+				font-family:MinecraftRegular;
+				align-self: stretch;
+				align-items: stretch;
+				gap: 0;
+				li {
+					display: flex;
+					border-left: 3px solid #1e1e1f;
+					box-shadow: inset 3px 0 var(--btn-tertiary-inner-border-lt-color);
+				}
+				a {
+					display: flex;
+					align-items: center;
+					padding: var(--spacing-sm) var(--spacing-md);
+				}
+			}
+			.navbar {
+				padding-top: 0;
+				padding-bottom: 0;
+				padding-right: 0;
 			}
 		</style>
 		<script>
+			mainPage = 'home'
 			async function selectFolder() { // AWAIT for getting result.
 				const selected = await window.__TAURI__.dialog.open({
 					directory: true,
@@ -34,45 +89,89 @@
 				console.log("Selected folder:", selected);
 
 				return selected;
+			};
+
+			function setPage(page) {
+				['info', 'home', 'modinate'].forEach(element => { 
+					document.getElementById(element).style.display = 'none' 
+				});
+				document.getElementById(page).style.display = 'block';
+			};
+
+			function openModPage(folder) {
+				// TODO: ModPage openner.
+			}
+
+			function back(from, to) {
+				document.getElementById("back").style.display = 'block';
+				document.getElementById("deback").style.display = 'none';
+				document.getElementById("back").onclick = () => {
+					document.getElementById("back").style.display = 'none';
+					document.getElementById("deback").style.display = 'block';
+					setPage(from);
+				};
+				setPage(to)
 			}
 		</script>
 	</head>
 	<body class="bg-primary text-secondary">
 
 		<nav class="navbar" style="color:black">
-			<div class="navbar-brand"><img src="assets/arrow_dark.png" style="width: 18px;display: none;"></div>
+			<div class="navbar-brand"><div id="deback" style="width: 18px"></div><img id="back" src="assets/arrow.png" style="width: 18px;display: none;filter: invert(100%); rotate: 90deg;"></div>
 			<div><img src="/assets/logo.png" style="height: 20px"> McMODINATOR GUI</div>
 			<ul class="navbar-nav">
-				<li><a onclick="
-					document.getElementById('info').style.display = 'none'; // https://minecraft.wiki/images/Bedrock_1.18.20.21_PatchNotes.png?6d0f5
-					document.getElementById('main').style.display = 'unset';
-				">Home</a></li>
-				<li><a onclick="
-					document.getElementById('info').style.display = 'unset';
-					document.getElementById('main').style.display = 'none';
-				">Info</a></li> 
+				<li><a onclick="mainPage = 'home'; setPage('home')">Home</a></li>
+				<li><a onclick="mainPage = 'modinate'; setPage('modinate')">Maker</a></li>
+				<li><a onclick="back(mainPage, 'info')">Info</a></li> 
 			</ul>
 		</nav>
 
 		<div class="container">
-			<div id="main">
-				<div class="row">
-					<div id="home" class="card">
-						<div style="margin-left: -8px;"><button class="button button-secondary">NEW</button> <button class="button button-tertiary">UPLOAD</button></div>
+			<div id="home" class="row"><div class="card">
+				<div class="menu-button">
+					<button class="button button-secondary" onclick="alert('TODO: New project')">NEW</button> 
+					<button class="button button-tertiary" onclick="alert('TODO: Select project')">UPLOAD</button>
+				</div>
+				<hr class="no-padding" />
+				<h2>Welcome into MAT Modinator !</h2>
+			</div></div>
+			<div id="modinate" class="card"><div id="row"> <!-- TODO: Check class / id on row / cards-->
+				<div class="menu-button">
+					<button class="button button-secondary">NEW</button>
+				</div>
+				<hr class="no-padding" />
+				<h3>Mod Maker</h3>
+				<details open>
+					<summary><h4>Project Informations</h4></summary>
+					<div>
 						<hr class="no-padding" />
-						<h2>Welcome into MAT Modinator !</h2>test
-						
+						<div class="form-group">
+							<label for="project-path" class="form-label">Project path:</label>
+							<input type="path" id="project-path" class="form-input" style="width: calc(100% - 47px)"> <button onclick="
+								selectFolder().then(folder => {
+									if (folder !== null) {document.getElementById('project-path').value = folder; }
+								})
+							" class="button-form button button-tertiary">&#x1F5C0;</button>
+						</div>
+						<hr class="no-padding" />
 					</div>
-				</div>
-				<div id="modinate" class="card" style="display: none;">
-					MOD
-				</div>
-			</div>
-			<div id="info" class="row" style="display: none;">
-				<div class="card">
-					INFO
-				</div>
-			</div>
+				</details>
+				<details>
+					<summary><h4>Advanced</h4></summary>
+					<div>
+						<input type="checkbox" class="new">
+						<!-- To get checkbox value, get $0.checked .-->
+					</div>
+				</details>
+			</div></div>
+			<div id="info" class="row"><div class="card">
+				INFO
+			</div></div>
 		</div>
 	</body>
+	<foot>
+		<script>
+			setPage(mainPage)
+		</script>
+	</foot>
 </html>
