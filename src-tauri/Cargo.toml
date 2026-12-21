@@ -24,10 +24,7 @@ serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"									
 zip = "9.10.0"											
 toml = "1.2.3+spec-1.1.0"								
-tauri-plugin-dialog = "2.9.0"							
-# For native dialogs: { version = "2.9.0", default-features = false, features = ["xdg-portal"] } 
-#      Not implanted by default due to the xdg-desktop-portal dependancy that could be unaviable on some Linux distributions.
-
+tauri-plugin-dialog = { version = "2.9.0", default-features = false, features = ["xdg-portal"] } # Choosen for specific compatibility
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]

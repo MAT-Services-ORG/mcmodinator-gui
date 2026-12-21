@@ -175,6 +175,7 @@ pub fn import_folder(
 #[cfg_attr(mobile, tauri::mobile_entry_point)] // See for more informations: https://tauri.app/develop/calling-rust/
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![greet]) // TODO: REMOVE EXAMPLE WHEN NO LONGER NEEDED !
 		.invoke_handler(tauri::generate_handler![modinate])
