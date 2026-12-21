@@ -15,10 +15,9 @@
 				image-rendering: pixelated;
 			}
 			.button {
+				display: inline-flex;
+  				vertical-align: middle;
 				margin: 0 0 !important;
-			}
-			.button {
-				display: unset; 
 			}
 			.card {
 				padding-top: 8px;
@@ -26,17 +25,17 @@
 			.menu-button {
 				margin-left: -8px;
 			}
-			summary h1, summary h2, summary h3, summary h4 {
-				display: inline-block;
-				margin-bottom: 0;
-				margin-top: 5px;
-			}
 			summary {
 				list-style: none;
 				padding: 0 0 0 40px;
 				background: url(assets/arrow.png) no-repeat 14px 50%;
 				background-size: 18px;
 				transform: translateX(-10px);
+				h1, h2, h3, h4 {
+					display: inline-block;
+					margin-bottom: 0;
+					margin-top: 5px;
+				}
 			}
 			summary::-webkit-details-marker {
 				display: none;
@@ -71,6 +70,20 @@
 				padding-top: 0;
 				padding-bottom: 0;
 				padding-right: 0;
+			}
+
+			.form-checkbox {
+				display: flex; 
+				justify-content: space-between; 
+				gap: 1rm;
+			}
+			.helped-input {
+				width: calc(100% - 47px)
+			}
+			.button-primary, .button-secondary {
+				padding-top: 8px;
+				padding-bottom: 12px;
+				height: 42px;
 			}
 		</style>
 		<script>
@@ -146,32 +159,85 @@
 					<div>
 						<hr class="no-padding" />
 						<div class="form-group">
-							<label for="project-path" class="form-label">Project path:</label>
-							<input type="path" id="project-path" class="form-input" style="width: calc(100% - 47px)"> <button onclick="
+							<label for="config-project-path" class="form-label">PROJECT PATH:</label>
+							<input type="path" id="config-project-path" class="form-input helped-input"> 
+							<button onclick="
 								selectFolder().then(folder => {
-									if (folder !== null) {document.getElementById('project-path').value = folder; }
+									if (folder !== null) {
+										document.getElementById('config-project-path').value = folder; 
+										if (document.getElementById('config-output-path').value == '') document.getElementById('config-output-path').value = folder
+									}
 								})
 							" class="button-form button button-tertiary">&#x1F5C0;</button>
 						</div>
 						<hr class="no-padding" />
+						<div class="form-group">
+							<label for="config-output-path" class="form-label">OUTPUT PATH</label>
+							<input type="path" id="config-output-path" class="form-input helped-input">
+							<button onclick="
+								selectFolder().then(folder => {
+									if (folder !== null) {document.getElementById('output-path').value = folder; }
+								})
+							" class="button-form button button-tertiary">&#x1F5C0;</button>
+						</div>
+					</div>
+				</details>
+				<details open>
+					<summary><h4>Mod MetaDatas</h4></summary>
+					<div>
+						<hr class="no-padding" />
+						<div class="form-group">
+							<label for="mcmeta-name">DISPLAY NAME:</label>
+							<input type="text" id="mcmeta-name" class="form-input">
+						</div>
+						<hr class="no-padding" />
+						<div class="form-group">
+							<label for="mcmeta-description">DESCRIPTION:</label>
+							<textarea name="mcmeta-description" id="mcmeta-description" class="form-input" style="height: 136px;resize: vertical;"></textarea>
+							
+						</div>
+					</div>
+				</details>
+				<details>
+					<summary><h4>Build Options</h4></summary>
+					<div>
+						<hr class="no-padding" />
+						<div class="form-checkbox">
+							<p>MOD<br>Build a Minecraft mod.</p>
+							<input type="checkbox" class="new" id="config-mod-build">
+						</div>
+						<hr class="no-padding" />
+						<div class="form-checkbox">
+							<p>CONTENT PACK<br>Build a <a onclick="window.__TAURI__.opener.openUrl('https://github.com/WhiseNT/kubeloader')">KubeLoader</a> contentpack.</p>
+							<input type="checkbox" class="new" id="config-cpack_build">
+						</div>
 					</div>
 				</details>
 				<details>
 					<summary><h4>Advanced</h4></summary>
 					<div>
-						<input type="checkbox" class="new">
+						<hr class="no-padding" />
+						<div class="form-checkbox">
+							LEGACY<br>Use legacy parsing system for legacy projects
+							<input type="checkbox" class="new" id="config-legacy">
+						</div>
 						<!-- To get checkbox value, get $0.checked .-->
+						<hr class="no-padding" />
 					</div>
 				</details>
+				<hr class="no-padding" />
+				<button class="button button-secondary">SAVE</button> 
+				<button class="button button-primary">BUILD</button>
 			</div></div>
 			<div id="info" class="row"><div class="card">
-				INFO
+				INFO test
 			</div></div>
 		</div>
 	</body>
 	<foot>
 		<script>
-			setPage(mainPage)
+			setPage(mainPage);
+			["config-mod-build"].forEach(element => { document.getElementById(element).checked = true });
 		</script>
 	</foot>
 </html>
