@@ -44,10 +44,9 @@
 				display: inline;
 			}
 			.button-form {
-				border-width: 1px !important;
-				padding: 10px 10px 10px 10px !important;
-				width: 40px !important;
-				height: 40px !important;
+				padding: 10px 10px 10px 10px;
+				width: 40px;
+				height: 40px;
 				transform: translateY(-1px);
 			}
 			.navbar-nav {
@@ -85,6 +84,10 @@
 				padding-bottom: 12px;
 				height: 42px;
 			}
+			.form-label {
+				font-weight: bold;
+			}
+			
 		</style>
 		<script>
 			mainPage = 'home'
@@ -154,12 +157,13 @@
 				</div>
 				<hr class="no-padding" />
 				<h3>Mod Maker</h3>
-				<details open>
+
+				<details open id="section-project_informations">
 					<summary><h4>Project Informations</h4></summary>
 					<div>
 						<hr class="no-padding" />
 						<div class="form-group">
-							<label for="config-project-path" class="form-label">PROJECT PATH:</label>
+							<label for="config-project-path" class="form-label">PROJECT PATH</label>
 							<input type="path" id="config-project-path" class="form-input helped-input"> 
 							<button onclick="
 								selectFolder().then(folder => {
@@ -169,6 +173,11 @@
 									}
 								})
 							" class="button-form button button-tertiary">&#x1F5C0;</button>
+						</div>
+						<hr class="no-padding" />
+						<div class="form-checkbox" id="metaFile-refresh">
+							<div><label class="form-label">PACK.MCMETA</label>Fetch PACK.MCMETA file from the project to edit it correctly.</div>
+							<button onclick="alert('TODO: Fetch PACK.MCMETA')" class="button button-tertiary">FETCH</button>
 						</div>
 						<hr class="no-padding" />
 						<div class="form-group">
@@ -182,53 +191,77 @@
 						</div>
 					</div>
 				</details>
-				<details open>
+
+				<details open id="section-mod_metatatas">
 					<summary><h4>Mod MetaDatas</h4></summary>
 					<div>
+						<div style="font-size: 12px;">Those datas are contained in the PACK.MCMETA file. Make sure to import the project before editing those values to do not erase the file contents. Clicking SAVE should write the contents into the file. Make sure having saved the modifications before building the mod.</div>
+						<hr class="no-padding" />
+						<div class="form-checkbox">
+							<div><label class="form-label">PACK.MCMETA STATUS</label>Shows the PACK.MCMETA detection status.<br>To refresh, go to <a onclick="
+								document.getElementById('section-project_informations').open = true
+								document.getElementById('metaFile-refresh').scrollIntoView({behavior: 'smooth'})
+							">PROJECT INFORMATIONS > PACK.MCMETA</a></div>
+							<div id="metaFile-status">NO PROJECT SET</div>
+						</div>
 						<hr class="no-padding" />
 						<div class="form-group">
-							<label for="mcmeta-name">DISPLAY NAME:</label>
+							<label for="mcmeta-name" class="form-label">DISPLAY NAME</label>
 							<input type="text" id="mcmeta-name" class="form-input">
 						</div>
 						<hr class="no-padding" />
 						<div class="form-group">
-							<label for="mcmeta-description">DESCRIPTION:</label>
+							<label for="mcmeta-description"  class="form-label">DESCRIPTION</label>
 							<textarea name="mcmeta-description" id="mcmeta-description" class="form-input" style="height: 136px;resize: vertical;"></textarea>
 							
 						</div>
 					</div>
 				</details>
+
 				<details>
 					<summary><h4>Build Options</h4></summary>
 					<div>
 						<hr class="no-padding" />
 						<div class="form-checkbox">
-							<p>MOD<br>Build a Minecraft mod.</p>
+							<div><label class="form-label">MOD</label>Build a Minecraft mod.</div>
 							<input type="checkbox" class="new" id="config-mod-build">
 						</div>
 						<hr class="no-padding" />
 						<div class="form-checkbox">
-							<p>CONTENT PACK<br>Build a <a onclick="window.__TAURI__.opener.openUrl('https://github.com/WhiseNT/kubeloader')">KubeLoader</a> contentpack.</p>
+							<div><label class="form-label">CONTENT PACK</label>Build a <a onclick="window.__TAURI__.opener.openUrl('https://github.com/WhiseNT/kubeloader')">KubeLoader</a> contentpack.</div>
 							<input type="checkbox" class="new" id="config-cpack_build">
 						</div>
 					</div>
 				</details>
+
 				<details>
 					<summary><h4>Advanced</h4></summary>
 					<div>
 						<hr class="no-padding" />
 						<div class="form-checkbox">
-							LEGACY<br>Use legacy parsing system for legacy projects
-							<input type="checkbox" class="new" id="config-legacy">
+							<div><label class="form-label">LEGACY</label>Use legacy parsing system for legacy projects</div>
+							<input type="checkbox" class="new" id="config-legacy" onclick="
+								if (document.getElementById('config-legacy').checked == true) {
+									['section-mod_metatatas', 'button-save_packmcmeta', 'metaFile-refresh'].forEach(element => {
+										document.getElementById(element).style.display = 'none'
+									})
+								} else {
+									document.getElementById('section-mod_metatatas').style.display = 'inline-block'
+									document.getElementById('button-save_packmcmeta').style.display = 'inline-flex'
+									document.getElementById('metaFile-refresh').style.display = 'flex'
+								}
+								document.getElementById('config-legacy').scrollIntoView({behavior: 'smooth'})
+							">
 						</div>
 						<!-- To get checkbox value, get $0.checked .-->
-						<hr class="no-padding" />
 					</div>
 				</details>
+
 				<hr class="no-padding" />
-				<button class="button button-secondary">SAVE</button> 
-				<button class="button button-primary">BUILD</button>
-			</div></div>
+			</div>
+			<button onclick="alert('TODO: Save Pack.mcmeta')" class="button button-secondary" id="button-save_packmcmeta">SAVE</button> 
+			<button onclick="alert('TODO: BUILD MOD.')" class="button button-primary">BUILD</button>
+			</div>
 			<div id="info" class="row"><div class="card">
 				INFO test
 			</div></div>
