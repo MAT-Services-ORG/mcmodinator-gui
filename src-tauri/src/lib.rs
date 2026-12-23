@@ -164,12 +164,34 @@ pub fn import_folder(
 			"status": "done"
 		}),
 		Err(error) => json!({
+			"from": "BACKEND_FN_MODINATE",
 			"status": "error",
 			"details": {
 				"text": format!("{error}")
 			}
 		})
 	}
+}
+
+#[tauri::command] fn metadata(action: serde_json::Value) -> serde_json::Value {
+	println!("{action}");
+	if action["type"].as_str().unwrap_or("") == "fetch" {
+		let result = json!({
+			"from": "BACKEND_FN_METADATA",
+			"status": "TODO: FETCH METADATAS"
+		});
+		println!("{result}");
+		result
+	} else {
+		let result = json!({
+			"from": "BACKEND_FN_METADATA",
+			"status": "error",
+			"details": format!("Invalid input when calling metadata: action.type = {}", action["type"].to_string())
+		});
+		println!("{result}");
+		result
+	}
+	
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)] // See for more informations: https://tauri.app/develop/calling-rust/
@@ -179,6 +201,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![greet]) // TODO: REMOVE EXAMPLE WHEN NO LONGER NEEDED !
 		.invoke_handler(tauri::generate_handler![modinate])
+		.invoke_handler(tauri::generate_handler![metadata])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
